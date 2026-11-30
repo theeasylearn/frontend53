@@ -1,4 +1,3 @@
-const database = require('mime-db');
 var {dbPromise} = require('./db_connection');
 
 dbPromise.then((database) => {
