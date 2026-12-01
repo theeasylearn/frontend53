@@ -15,3 +15,7 @@ use id for update operation and delete operation.
 
 4) create express js example which return product from products array which has name, price, quantity, size, weight just like example 5. return only that products whose price is given price range
 
+5) create API to perform CRUD operation on mysql's pincode table 
+6) create API to perform CRUD operation on mysql's shipping table 
+7) create API to perform CRUD operation on mongodb error table 
+8) create API to perform CRUD operation on mongodb info table 
