@@ -1,0 +1,24 @@
+doctype html
+html
+  head
+    title Contact Details
+  body
+    h2 Contact Details for #{city}
+    table(width='50%', border='1', cellpadding='10')
+      tbody
+        tr
+          th Office Address
+          td #{address}
+        tr
+          th City
+          td #{city}
+        tr
+          th Pincode
+          td #{pincode}
+        tr 
+          th Email 
+          td 
+            if(email)
+                | #{email}
+            else 
+                email not available
