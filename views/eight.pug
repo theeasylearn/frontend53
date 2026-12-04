@@ -1,0 +1,12 @@
+doctype html
+html
+    head
+        title Country List
+    body
+        h1 Loop in Pug
+        <hr/>
+        table(border='2px',cellpadding='10px',width='50%')
+            each value,key in info
+                tr
+                    td #{key}
+                    td #{value}

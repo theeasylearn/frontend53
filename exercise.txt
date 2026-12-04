@@ -1,0 +1,9 @@
+1) Create example that has route and pug file which will display address of 7 ancient wonders 
+
+2)  Create example that has route and pug file which will display all IPL team names 
+
+3)  Create example that has route and pug file which will display 20 indian dish names 
+
+4)  Create example that has route and pug file which will display information about virat kohli 
+
+5)  Create example that has route and pug file which will display information about narendra modi
