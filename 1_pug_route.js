@@ -85,5 +85,18 @@ app.get("/nodejs", function (request, response) {
     });
 });
 
+// create route for home page 
+app.get("/home", function (request, response) {
+    response.render('home');
+});
+// create route for about page
+app.get("/about", function (request, response) {
+    response.render('aboutus');
+});
+// create route for contact page
+app.get("/contact", function (request, response) {
+    response.render('contactus');
+});
+
 app.listen(5000);
 console.log("ready to accept request.")

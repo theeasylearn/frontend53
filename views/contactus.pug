@@ -1,0 +1,22 @@
+include header.pug
+body
+  include menu.pug
+  main
+    h2 Contact Us
+    p
+      strong Address:
+      |  Bhavnagar, Gujarat, India.
+    p
+      strong Website:
+      a(href='https://theeasylearnacademy.com/')
+        | theeasylearnacademy.com
+    h2 Send Your Inquiry
+    form
+      label(for='name') Full Name
+      input#name(type='text', name='name', required='')
+      label(for='email') Email Address
+      input#email(type='email', name='email', required='')
+      label(for='message') Message
+      textarea#message(name='message', rows='4', required='')
+      button(type='button') Send Message
+  include footer.pug
