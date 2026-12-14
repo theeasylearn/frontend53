@@ -1,7 +1,9 @@
 var express = require('express');
+var path = require('path');
 var app = express();
 app.set('view engine', 'pug');
 app.set('views', 'views');
+app.use(express.static(path.join(__dirname, 'public')));
 // route 
 app.get("/one", function (request, response) {
     response.render('one');
