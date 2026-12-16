@@ -1,0 +1,32 @@
+extends layout
+
+block content
+  // Main Content
+  main.container.py-5
+    .text-center.mb-4
+      span.badge.bg-warning-subtle.text-dark.border.border-warning-subtle.px-3.py-2.mb-2
+        | Dynamic Digital Menu
+      h1.h2.fw-bold.mb-2 Our Menu by Course
+      p.text-secondary.mx-auto(style="max-width: 600px;")
+        | Browse dishes grouped by course or filter by dietary preference and search keywords.
+
+    // Filter Bar
+    .surface-card.p-3.p-md-4.mb-5
+      .row.g-3.align-items-center
+        .col-lg-6
+          #course-filter-buttons.d-flex.flex-wrap.gap-2
+            button.btn.btn-sm.btn-outline-brand.active(type="button", data-course="All") All Courses
+            button.btn.btn-sm.btn-outline-brand(type="button", data-course="Starters") Starters
+            button.btn.btn-sm.btn-outline-brand(type="button", data-course="Main Course") Main Course
+            button.btn.btn-sm.btn-outline-brand(type="button", data-course="Desserts") Desserts
+            button.btn.btn-sm.btn-outline-brand(type="button", data-course="Beverages") Beverages
+        .col-sm-6.col-lg-3
+          select#diet-filter.form-select.form-select-sm(aria-label="Dietary preference")
+            option(value="All") All Dietary Options
+            option(value="Veg") Vegetarian Only
+            option(value="Non-Veg") Non-Vegetarian
+        .col-sm-6.col-lg-3
+          input#menu-search.form-control.form-control-sm(type="search", placeholder="Search dish name...")
+
+    // Dynamic Course Sections
+    #menu-courses-container

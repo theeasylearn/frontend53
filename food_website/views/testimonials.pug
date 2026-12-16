@@ -1,0 +1,43 @@
+extends layout
+
+block content
+  // Main Content
+  main.container.py-5
+    .text-center.mb-5
+      span.badge.bg-warning-subtle.text-dark.border.border-warning-subtle.px-3.py-2.mb-2
+        | Guest Stories
+      h1.h2.fw-bold.mb-2 Customer Testimonials
+      p.text-secondary.mx-auto(style="max-width: 600px;")
+        | Read verified guest experiences or submit your own review to see it appear live.
+
+    .row.g-4
+      .col-lg-8
+        #testimonials-list.row.g-4
+
+      .col-lg-4
+        .surface-card.p-4.sticky-lg-top(style="top: 5.5rem;")
+          h5.fw-bold.mb-3
+            i.bi.bi-pencil-square.text-danger.me-2
+            | Write a Testimonial
+          form#testimonial-form(novalidate)
+            .mb-3
+              label.form-label.fw-semibold(for="rev-name") Your Name *
+              input#rev-name.form-control(type="text", placeholder="e.g. Kavita Desai", required)
+            .mb-3
+              label.form-label.fw-semibold(for="rev-role") Guest Type
+              input#rev-role.form-control(type="text", placeholder="e.g. Family Diner / Food Lover")
+            .mb-3
+              label.form-label.fw-semibold(for="rev-rating") Rating *
+              select#rev-rating.form-select
+                option(value="5", selected) ★★★★★ (5 - Excellent)
+                option(value="4") ★★★★☆ (4 - Very Good)
+                option(value="3") ★★★☆☆ (3 - Good)
+                option(value="2") ★★☆☆☆ (2 - Fair)
+                option(value="1") ★☆☆☆☆ (1 - Poor)
+            .mb-3
+              label.form-label.fw-semibold(for="rev-comment") Your Review *
+              textarea#rev-comment.form-control(rows="3", placeholder="Tell us about your favorite dish, service, or ambiance...", required)
+            button.btn.btn-brand.w-100(type="submit")
+              i.bi.bi-send.me-1
+              | Publish Testimonial
+          #testimonial-alert.alert.alert-success.mt-3.py-2.small.d-none(role="alert")

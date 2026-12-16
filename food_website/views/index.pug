@@ -1,0 +1,50 @@
+extends layout
+
+block content
+  // Hero Section
+  header.hero-banner
+    .container.py-3
+      span.badge.badge-accent.rounded-pill.px-3.py-2.mb-3
+        i.bi.bi-stars.me-1
+        |  Freshly Prepared Daily
+      h1.display-4.fw-bold.mb-3 Timeless Flavors, Modern Dining
+      p.lead.mb-4.col-lg-7.text-light.opacity-90
+        | Explore our course-curated menu, reserve your preferred table and time slot online,
+        | and experience warm hospitality crafted for memorable gatherings.
+      .d-flex.flex-wrap.gap-3
+        a.btn.btn-brand.btn-lg.px-4(href="/book-table")
+          i.bi.bi-calendar-check.me-2
+          | Book a Table
+        a.btn.btn-outline-light.btn-lg.px-4(href="/menu")
+          i.bi.bi-journal-text.me-2
+          | Explore Menu
+
+  // Highlights & Featured Dishes
+  main.container.py-5
+    .row.g-4.mb-5
+      .col-md-4
+        .surface-card.p-4.h-100
+          .fs-3.text-danger.mb-2
+            i.bi.bi-egg-fried
+          h5.fw-bold Course-Grouped Menu
+          p.text-secondary.mb-0
+            | Browse Starters, Main Course, Desserts, and Beverages with dietary filters and search.
+      .col-md-4
+        .surface-card.p-4.h-100
+          .fs-3.text-danger.mb-2
+            i.bi.bi-clock-history
+          h5.fw-bold Instant Slot Booking
+          p.text-secondary.mb-0
+            | Select your date, party size, and lunch or dinner time slot with instant confirmation.
+      .col-md-4
+        .surface-card.p-4.h-100
+          .fs-3.text-danger.mb-2
+            i.bi.bi-chat-square-quote
+          h5.fw-bold Guest Reviews
+          p.text-secondary.mb-0
+            | Read verified guest feedback and publish your own dining testimonial anytime.
+
+    .d-flex.justify-content-between.align-items-center.mb-3
+      h2.h4.fw-bold.mb-0.course-heading Featured Dishes
+      a.btn.btn-sm.btn-outline-brand(href="/menu") View Full Menu
+    #home-featured-menu.row.g-4

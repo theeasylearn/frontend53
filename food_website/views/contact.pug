@@ -1,0 +1,59 @@
+extends layout
+
+block content
+  // Main Content
+  main.container.py-5
+    .text-center.mb-5
+      span.badge.bg-warning-subtle.text-dark.border.border-warning-subtle.px-3.py-2.mb-2
+        | Get in Touch
+      h1.h2.fw-bold.mb-2 Contact Us
+      p.text-secondary.mx-auto(style="max-width: 600px;")
+        | Have questions about private dining, catering, or group bookings? Send us a message.
+
+    .row.g-4
+      .col-lg-5
+        .surface-card.p-4.h-100
+          h5.fw-bold.mb-4 Restaurant Details
+          .d-flex.gap-3.mb-3
+            i.bi.bi-geo-alt-fill.text-danger.fs-5
+            div
+              .fw-semibold Address
+              .text-secondary.small Waghawadi Road, Bhavnagar, Gujarat 364001, India
+          .d-flex.gap-3.mb-3
+            i.bi.bi-telephone-fill.text-danger.fs-5
+            div
+              .fw-semibold Phone
+              .text-secondary.small +91 278 256 0000
+          .d-flex.gap-3.mb-3
+            i.bi.bi-envelope-fill.text-danger.fs-5
+            div
+              .fw-semibold Email
+              .text-secondary.small reservations@saffronhearth.example
+          .d-flex.gap-3
+            i.bi.bi-clock-fill.text-danger.fs-5
+            div
+              .fw-semibold Opening Hours
+              .text-secondary.small Mon – Sun: 12:00 PM – 3:30 PM, 6:30 PM – 10:30 PM
+
+      .col-lg-7
+        .surface-card.p-4.p-md-5
+          h5.fw-bold.mb-3 Send an Inquiry
+          form#contact-form(novalidate)
+            .row.g-3
+              .col-md-6
+                label.form-label.fw-semibold(for="cnt-name") Full Name *
+                input#cnt-name.form-control(type="text", placeholder="Your full name", required)
+              .col-md-6
+                label.form-label.fw-semibold(for="cnt-email") Email Address *
+                input#cnt-email.form-control(type="email", placeholder="you@example.com", required)
+              .col-12
+                label.form-label.fw-semibold(for="cnt-subject") Subject *
+                input#cnt-subject.form-control(type="text", placeholder="e.g. Birthday Table, Event Catering, Feedback", required)
+              .col-12
+                label.form-label.fw-semibold(for="cnt-message") Message *
+                textarea#cnt-message.form-control(rows="4", placeholder="Write your message here...", required)
+              .col-12
+                button.btn.btn-brand.px-4.py-2(type="submit")
+                  i.bi.bi-envelope-paper.me-2
+                  | Send Message
+          #contact-alert.alert.alert-success.mt-4.d-none(role="alert")

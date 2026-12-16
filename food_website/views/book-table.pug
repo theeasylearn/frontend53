@@ -1,0 +1,75 @@
+extends layout
+
+block content
+  // Main Content
+  main.container.py-5
+    .text-center.mb-5
+      span.badge.bg-warning-subtle.text-dark.border.border-warning-subtle.px-3.py-2.mb-2
+        | Table Reservations
+      h1.h2.fw-bold.mb-2 Reserve Your Table
+      p.text-secondary.mx-auto(style="max-width: 600px;")
+        | Select your party size, preferred date, and available time slot for lunch or dinner.
+
+    .row.g-4
+      .col-lg-7
+        .surface-card.p-4.p-md-5
+          form#reservation-form(novalidate)
+            .row.g-3
+              .col-md-6
+                label.form-label.fw-semibold(for="res-name") Guest Full Name *
+                input#res-name.form-control(type="text", placeholder="e.g. Aarav Patel", required)
+              .col-md-6
+                label.form-label.fw-semibold(for="res-phone") Phone Number *
+                input#res-phone.form-control(type="tel", placeholder="+91 98765 43210", required)
+              .col-md-6
+                label.form-label.fw-semibold(for="res-date") Reservation Date *
+                input#res-date.form-control(type="date", required)
+              .col-md-6
+                label.form-label.fw-semibold(for="res-guests") Party Size (Guests) *
+                select#res-guests.form-select(required)
+                  option(value="2") 2 Guests (Table for 2)
+                  option(value="3") 3 Guests
+                  option(value="4", selected) 4 Guests (Family Table)
+                  option(value="6") 6 Guests (Large Table)
+                  option(value="8") 8 Guests (Group Table)
+                  option(value="10") 10+ Guests (Custom Arrangement)
+
+              .col-12
+                label.form-label.fw-semibold.d-block Select Time Slot *
+                #time-slot-group.d-flex.flex-wrap.gap-2
+                input#res-slot(type="hidden", required)
+                #slot-helper.form-text Click a time slot above to select.
+
+              .col-12
+                label.form-label.fw-semibold(for="res-notes") Special Requests (Optional)
+                textarea#res-notes.form-control(rows="2", placeholder="Window seating, high chair, birthday dessert, allergies...")
+
+              .col-12.pt-2
+                button.btn.btn-brand.px-4.py-2(type="submit")
+                  i.bi.bi-check2-circle.me-2
+                  | Confirm Table Booking
+
+          #reservation-alert.alert.alert-success.mt-4.d-none(role="alert")
+
+      .col-lg-5
+        .surface-card.p-4.mb-4
+          h5.fw-bold.mb-3
+            i.bi.bi-bookmark-check.text-danger.me-2
+            | Your Recent Bookings
+          #recent-reservations-list.small.text-secondary
+            | No reservations booked yet in this browser.
+
+        .surface-card.p-4
+          h5.fw-bold.mb-2
+            i.bi.bi-info-circle.text-warning.me-2
+            | Dining Guidelines
+          ul.list-unstyled.small.text-secondary.mb-0.d-grid.gap-2
+            li
+              i.bi.bi-dot
+              | Tables are held for 15 minutes past the reserved time slot.
+            li
+              i.bi.bi-dot
+              | Parties of 8 or more may be split across adjacent tables.
+            li
+              i.bi.bi-dot
+              | Lunch service runs 12:00 PM – 3:30 PM; Dinner runs 6:30 PM – 10:30 PM.

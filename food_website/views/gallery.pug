@@ -1,0 +1,31 @@
+extends layout
+
+block content
+  // Main Content
+  main.container.py-5
+    .text-center.mb-4
+      span.badge.bg-warning-subtle.text-dark.border.border-warning-subtle.px-3.py-2.mb-2
+        | Dynamic Gallery
+      h1.h2.fw-bold.mb-2 Inside Saffron &amp; Hearth
+      p.text-secondary.mx-auto(style="max-width: 600px;")
+        | Filter photos by category or click any image to inspect it in full view.
+
+    #gallery-filter-buttons.d-flex.justify-content-center.flex-wrap.gap-2.mb-4
+      button.btn.btn-sm.btn-outline-brand.active(type="button", data-gallery="All") All Photos
+      button.btn.btn-sm.btn-outline-brand(type="button", data-gallery="Ambiance") Ambiance
+      button.btn.btn-sm.btn-outline-brand(type="button", data-gallery="Signature Dishes") Signature Dishes
+      button.btn.btn-sm.btn-outline-brand(type="button", data-gallery="Desserts") Desserts
+      button.btn.btn-sm.btn-outline-brand(type="button", data-gallery="Beverages") Beverages
+
+    #gallery-grid.row.g-4
+
+  // Lightbox Modal
+  #galleryModal.modal.fade(tabindex="-1", aria-hidden="true")
+    .modal-dialog.modal-lg.modal-dialog-centered
+      .modal-content.border-0.rounded-4.overflow-hidden
+        .modal-header.border-0.pb-0
+          h5#galleryModalTitle.modal-title.fw-bold
+          button.btn-close(type="button", data-bs-dismiss="modal", aria-label="Close")
+        .modal-body
+          img#galleryModalImg.img-fluid.rounded-3.w-100.mb-3(src="", alt="", style="max-height: 440px; object-fit: cover;")
+          p#galleryModalCaption.text-secondary.mb-0
