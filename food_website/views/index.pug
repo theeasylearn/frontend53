@@ -47,4 +47,23 @@ block content
     .d-flex.justify-content-between.align-items-center.mb-3
       h2.h4.fw-bold.mb-0.course-heading Featured Dishes
       a.btn.btn-sm.btn-outline-brand(href="/menu") View Full Menu
+
     #home-featured-menu.row.g-4
+      if table && table.length
+        each item in table
+          .col-md-4
+            .surface-card.p-4.h-100.d-flex.flex-column.justify-content-between
+              div
+                .d-flex.justify-content-between.align-items-start.gap-2.mb-2
+                  span.badge.bg-light.text-dark.border= item.course_name
+                  span.badge(class=item.diet_type === "Veg" ? "bg-success-subtle text-success" : "bg-danger-subtle text-danger")= item.diet_type
+                h5.fw-bold.mb-1= item.name
+                p.text-secondary.small.mb-3= item.description
+              .d-flex.justify-content-between.align-items-center.pt-2.border-top
+                span.price-tag ₹#{item.price}
+                if item.badge
+                  span.badge.bg-warning.text-dark= item.badge
+      else
+        .col-12
+          .surface-card.p-4.text-center.text-secondary
+            | No featured dishes available right now.

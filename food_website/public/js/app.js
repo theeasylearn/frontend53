@@ -214,37 +214,7 @@ function saveReservations(list) {
   localStorage.setItem(STORAGE_KEYS.reservations, JSON.stringify(list));
 }
 
-// ==================== 1. HOME PAGE ====================
-function initHomePage() {
-  const container = document.getElementById("home-featured-menu");
-  if (!container) return;
-
-  const featured = MENU_DATA.filter((item) => item.badge).slice(0, 3);
-  container.innerHTML = featured
-    .map(
-      (item) => `
-      <div class="col-md-4">
-        <div class="surface-card p-4 h-100 d-flex flex-column justify-content-between">
-          <div>
-            <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
-              <span class="badge bg-light text-dark border">${escapeHTML(item.course)}</span>
-              <span class="badge ${item.diet === "Veg" ? "bg-success-subtle text-success" : "bg-danger-subtle text-danger"}">
-                ${escapeHTML(item.diet)}
-              </span>
-            </div>
-            <h5 class="fw-bold mb-1">${escapeHTML(item.name)}</h5>
-            <p class="text-secondary small mb-3">${escapeHTML(item.description)}</p>
-          </div>
-          <div class="d-flex justify-content-between align-items-center pt-2 border-top">
-            <span class="price-tag">₹${item.price}</span>
-            <span class="badge bg-warning text-dark">${escapeHTML(item.badge)}</span>
-          </div>
-        </div>
-      </div>
-    `
-    )
-    .join("");
-}
+// Featured dishes on the home page are rendered directly in views/index.pug
 
 // ==================== 2. MENU PAGE ====================
 function initMenuPage() {
@@ -624,7 +594,6 @@ document.addEventListener("DOMContentLoaded", () => {
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
   const page = document.body.dataset.page;
-  if (page === "home") initHomePage();
   if (page === "menu") initMenuPage();
   if (page === "book-table") initBookTablePage();
   if (page === "gallery") initGalleryPage();

@@ -1,6 +1,6 @@
 const express = require("express");
 const path = require("path");
-
+const connection  = require('./connection.js');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
@@ -13,10 +13,40 @@ app.use(express.static(path.join(__dirname, "public")));
 
 // Route definitions for all pages
 app.get(["/", "/index", "/index.html"], (req, res) => {
-  res.render("index", {
-    pageTitle: "Home | Saffron & Hearth",
-    pageKey: "home"
+  var sql = `SELECT item_id, courseid, name, course_name,
+        description, price, diet_type, badge
+    FROM (
+    SELECT m.item_id,
+            c.course_id AS courseid,
+            m.name AS name,
+            c.name AS course_name,
+            m.description,
+            m.price,
+            m.diet_type,
+            m.badge,
+            ROW_NUMBER() OVER (
+                PARTITION BY m.course_id
+                ORDER BY m.item_id
+            ) AS row_num
+    FROM menu_items m, courses c
+    WHERE m.course_id = c.course_id
+    ) AS result
+    WHERE row_num <= 2
+    ORDER BY courseid, row_num
+    LIMIT 0, 6;`
+  connection.con.query(sql, function (error, result) {
+    if (error) {
+      console.log("Error in fetching menu items: " + error.message);
+    }
+    else {
+      res.render("index", {
+        pageTitle: "Home | Saffron & Hearth",
+        pageKey: "home",
+        table: result
+      });
+    }
   });
+
 });
 
 app.get(["/menu", "/menu.html"], (req, res) => {
