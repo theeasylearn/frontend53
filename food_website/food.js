@@ -1,6 +1,6 @@
 const express = require("express");
 const path = require("path");
-const connection  = require('./connection.js');
+const connection = require('./connection.js');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
@@ -10,6 +10,8 @@ app.set("views", path.join(__dirname, "views"));
 
 // Serve static files from public directory (css, js, images)
 app.use(express.static(path.join(__dirname, "public")));
+app.use(express.urlencoded({ extended: true }));
+app.use(express.json());
 
 // Route definitions for all pages
 app.get(["/", "/index", "/index.html"], (req, res) => {
@@ -50,9 +52,28 @@ app.get(["/", "/index", "/index.html"], (req, res) => {
 });
 
 app.get(["/menu", "/menu.html"], (req, res) => {
-  res.render("menu", {
-    pageTitle: "Menu | Saffron & Hearth",
-    pageKey: "menu"
+  var sqlCourses = "select * from courses order by course_id";
+  var sqlMenuItems = "select * from menu_items order by item_id";
+
+  connection.con.query(sqlCourses, function (error, coursesResult) {
+    if (error) {
+      console.log("Error in fetching courses: " + error.message);
+      return res.status(500).send("Error fetching menu data");
+    }
+
+    connection.con.query(sqlMenuItems, function (error, menuItemsResult) {
+      if (error) {
+        console.log("Error in fetching menu items: " + error.message);
+        return res.status(500).send("Error fetching menu data");
+      }
+
+      res.render("menu", {
+        pageTitle: "Menu | Saffron & Hearth",
+        pageKey: "menu",
+        courses: coursesResult,
+        menu_items: menuItemsResult
+      });
+    });
   });
 });
 
@@ -64,16 +85,34 @@ app.get(["/book-table", "/book-table.html"], (req, res) => {
 });
 
 app.get(["/gallery", "/gallery.html"], (req, res) => {
-  res.render("gallery", {
-    pageTitle: "Gallery | Saffron & Hearth",
-    pageKey: "gallery"
+  var sql = "select * from gallery_items order by display_order, gallery_id";
+  connection.con.query(sql, function (error, result) {
+    if (error) {
+      console.log("Error in fetching gallery items: " + error.message);
+      return res.status(500).send("Error fetching gallery data");
+    }
+
+    res.render("gallery", {
+      pageTitle: "Gallery | Saffron & Hearth",
+      pageKey: "gallery",
+      gallery_items: result
+    });
   });
 });
 
 app.get(["/testimonials", "/testimonials.html"], (req, res) => {
-  res.render("testimonials", {
-    pageTitle: "Testimonials | Saffron & Hearth",
-    pageKey: "testimonials"
+  var sql = "select * from testimonials where is_approved = 1 order by testimonial_id";
+  connection.con.query(sql, function (error, result) {
+    if (error) {
+      console.log("Error in fetching testimonials: " + error.message);
+      return res.status(500).send("Error fetching testimonials data");
+    }
+
+    res.render("testimonials", {
+      pageTitle: "Testimonials | Saffron & Hearth",
+      pageKey: "testimonials",
+      testimonials: result
+    });
   });
 });
 
@@ -81,6 +120,44 @@ app.get(["/contact", "/contact.html"], (req, res) => {
   res.render("contact", {
     pageTitle: "Contact Us | Saffron & Hearth",
     pageKey: "contact"
+  });
+});
+
+app.post(["/contact", "/contact.html"], (req, res) => {
+  const name = (req.body.name || "").trim();
+  const email = (req.body.email || "").trim();
+  const subject = (req.body.subject || "").trim();
+  const message = (req.body.message || "").trim();
+
+  if (!name || !email || !subject || !message) {
+    return res.status(400).render("contact", {
+      pageTitle: "Contact Us | Saffron & Hearth",
+      pageKey: "contact",
+      alertType: "danger",
+      alertMessage: "Please complete all required fields before sending.",
+      formData: { name, email, subject, message }
+    });
+  }
+
+  var sql = "insert into contact_inquiry (full_name, email, subject, message) values (?, ?, ?, ?)";
+  connection.con.query(sql, [name, email, subject, message], function (error) {
+    if (error) {
+      console.log("Error saving contact inquiry: " + error.message);
+      return res.status(500).render("contact", {
+        pageTitle: "Contact Us | Saffron & Hearth",
+        pageKey: "contact",
+        alertType: "danger",
+        alertMessage: "Something went wrong while saving your inquiry. Please try again.",
+        formData: { name, email, subject, message }
+      });
+    }
+
+    res.render("contact", {
+      pageTitle: "Contact Us | Saffron & Hearth",
+      pageKey: "contact",
+      alertType: "success",
+      alertMessage: `Thanks, ${name}! Your inquiry about "${subject}" has been saved.`
+    });
   });
 });
 

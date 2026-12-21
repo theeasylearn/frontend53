@@ -38,22 +38,25 @@ block content
       .col-lg-7
         .surface-card.p-4.p-md-5
           h5.fw-bold.mb-3 Send an Inquiry
-          form#contact-form(novalidate)
+          form#contact-form(action="/contact", method="post")
             .row.g-3
               .col-md-6
                 label.form-label.fw-semibold(for="cnt-name") Full Name *
-                input#cnt-name.form-control(type="text", placeholder="Your full name", required)
+                input#cnt-name.form-control(type="text", name="name", placeholder="Your full name", value=(formData && formData.name) || "", required)
               .col-md-6
                 label.form-label.fw-semibold(for="cnt-email") Email Address *
-                input#cnt-email.form-control(type="email", placeholder="you@example.com", required)
+                input#cnt-email.form-control(type="email", name="email", placeholder="you@example.com", value=(formData && formData.email) || "", required)
               .col-12
                 label.form-label.fw-semibold(for="cnt-subject") Subject *
-                input#cnt-subject.form-control(type="text", placeholder="e.g. Birthday Table, Event Catering, Feedback", required)
+                input#cnt-subject.form-control(type="text", name="subject", placeholder="e.g. Birthday Table, Event Catering, Feedback", value=(formData && formData.subject) || "", required)
               .col-12
                 label.form-label.fw-semibold(for="cnt-message") Message *
-                textarea#cnt-message.form-control(rows="4", placeholder="Write your message here...", required)
+                textarea#cnt-message.form-control(name="message", rows="4", placeholder="Write your message here...", required)= (formData && formData.message) || ""
               .col-12
                 button.btn.btn-brand.px-4.py-2(type="submit")
                   i.bi.bi-envelope-paper.me-2
                   | Send Message
-          #contact-alert.alert.alert-success.mt-4.d-none(role="alert")
+          if alertMessage
+            #contact-alert.alert.mt-4(class=(alertType === "danger" ? "alert-danger" : "alert-success"), role="alert")= alertMessage
+          else
+            #contact-alert.alert.alert-success.mt-4.d-none(role="alert")

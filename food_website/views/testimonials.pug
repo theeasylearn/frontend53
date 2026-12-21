@@ -13,6 +13,24 @@ block content
     .row.g-4
       .col-lg-8
         #testimonials-list.row.g-4
+          if testimonials && testimonials.length
+            each item in testimonials
+              - const starCount = Math.max(1, Math.min(5, Number(item.rating) || 5))
+              - const stars = "★".repeat(starCount) + "☆".repeat(5 - starCount)
+              .col-md-6
+                .surface-card.p-4.h-100.d-flex.flex-column.justify-content-between
+                  div
+                    .d-flex.justify-content-between.align-items-center.mb-2
+                      span.star-rating.fs-6= stars
+                      span.text-secondary.small= item.review_label
+                    p.mb-3 "#{item.comment}"
+                  .border-top.pt-2
+                    .fw-bold.small= item.guest_name
+                    .text-secondary(style="font-size: 0.8rem;")= item.guest_role || "Verified Guest"
+          else
+            .col-12
+              .surface-card.p-4.text-center.text-secondary
+                | No testimonials available right now.
 
       .col-lg-4
         .surface-card.p-4.sticky-lg-top(style="top: 5.5rem;")

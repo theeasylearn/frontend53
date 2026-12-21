@@ -16,10 +16,10 @@ block content
         .col-lg-6
           #course-filter-buttons.d-flex.flex-wrap.gap-2
             button.btn.btn-sm.btn-outline-brand.active(type="button", data-course="All") All Courses
-            button.btn.btn-sm.btn-outline-brand(type="button", data-course="Starters") Starters
-            button.btn.btn-sm.btn-outline-brand(type="button", data-course="Main Course") Main Course
-            button.btn.btn-sm.btn-outline-brand(type="button", data-course="Desserts") Desserts
-            button.btn.btn-sm.btn-outline-brand(type="button", data-course="Beverages") Beverages
+            if courses && courses.length
+              each row in courses
+                button.btn.btn-sm.btn-outline-brand(type="button", data-course=row.name)= row.name
+
         .col-sm-6.col-lg-3
           select#diet-filter.form-select.form-select-sm(aria-label="Dietary preference")
             option(value="All") All Dietary Options
@@ -28,5 +28,41 @@ block content
         .col-sm-6.col-lg-3
           input#menu-search.form-control.form-control-sm(type="search", placeholder="Search dish name...")
 
-    // Dynamic Course Sections
+    // Server-Rendered Course Sections
     #menu-courses-container
+      if courses && courses.length && menu_items && menu_items.length
+        each course in courses
+          - const items = menu_items.filter((item) => item.course_id === course.course_id)
+          if items.length > 0
+            .menu-course-section.mb-5(data-course=course.name)
+              .d-flex.justify-content-between.align-items-center.mb-3
+                h2.h5.mb-0.course-heading= course.name
+                span.text-secondary.small.course-item-count #{items.length} item#{items.length > 1 ? 's' : ''}
+              .row.g-3
+                each item in items
+                  .col-md-6.menu-item-card(
+                    data-course=course.name,
+                    data-diet=item.diet_type,
+                    data-name=item.name.toLowerCase(),
+                    data-description=(item.description || "").toLowerCase()
+                  )
+                    .surface-card.p-3.p-md-4.h-100
+                      .d-flex.justify-content-between.align-items-start.gap-2
+                        div
+                          .d-flex.align-items-center.flex-wrap.gap-2.mb-1
+                            h3.fw-bold.mb-0.fs-6= item.name
+                            span.badge(
+                              class=item.diet_type === "Veg"
+                                ? "bg-success-subtle text-success border border-success-subtle"
+                                : "bg-danger-subtle text-danger border border-danger-subtle"
+                            )= item.diet_type
+                            if item.badge
+                              span.badge.bg-warning-subtle.text-dark.border.border-warning-subtle= item.badge
+                          p.text-secondary.small.mb-0= item.description
+                        .price-tag ₹#{item.price}
+        #menu-empty-state.surface-card.p-5.text-center.text-secondary.d-none
+          i.bi.bi-search.fs-2.d-block.mb-2
+          | No dishes match your current filter. Try clearing the search or selecting another course.
+      else
+        .surface-card.p-5.text-center.text-secondary
+          | No menu items available right now.
